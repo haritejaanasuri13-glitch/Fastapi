@@ -1,21 +1,13 @@
-# app/schemas/document.py
 from pydantic import BaseModel
 
-# Schema for returning document data in API responses
+# 📄 Document Response Schema
 class DocumentResponse(BaseModel):
     id: int
     title: str
+    filename: str
     file_path: str
     status: str
-    owner_id: int
+    owner_id: str   # UUID → string
 
     class Config:
-        orm_mode = True  # Important: allows returning SQLAlchemy objects directly
-
-
-# Optional: Schema for creating a document (if you want POST body validation)
-class DocumentCreate(BaseModel):
-    title: str
-
-    class Config:
-        orm_mode = True
+        from_attributes = True   # Pydantic v2
